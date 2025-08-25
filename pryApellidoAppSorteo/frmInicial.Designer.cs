@@ -64,9 +64,9 @@
             lblFecha.Font = new Font("Segoe UI", 16F);
             lblFecha.Location = new Point(132, 156);
             lblFecha.Name = "lblFecha";
-            lblFecha.Size = new Size(176, 30);
+            lblFecha.Size = new Size(178, 30);
             lblFecha.TabIndex = 3;
-            lblFecha.Text = "Fecha del Sorteo";
+            lblFecha.Text = "Fecha Del Sorteo";
             // 
             // lblCant_participantes
             // 
