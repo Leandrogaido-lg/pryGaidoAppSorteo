@@ -29,12 +29,13 @@
         private void InitializeComponent()
         {
             btnRegistrar = new Button();
-            lblNombre_del_sorteo = new Label();
+            lblNombre = new Label();
             lblFecha = new Label();
             lblCant_participantes = new Label();
-            txtCant_participantes = new TextBox();
-            txtNombre_del_sorteo = new TextBox();
-            dateTimePicker1 = new DateTimePicker();
+            txtNombre = new TextBox();
+            dtpFecha = new DateTimePicker();
+            cbxCant_Participantes = new ComboBox();
+            btnCancelar = new Button();
             SuspendLayout();
             // 
             // btnRegistrar
@@ -48,15 +49,15 @@
             btnRegistrar.Text = "Registrar";
             btnRegistrar.UseVisualStyleBackColor = false;
             // 
-            // lblNombre_del_sorteo
+            // lblNombre
             // 
-            lblNombre_del_sorteo.AutoSize = true;
-            lblNombre_del_sorteo.Font = new Font("Segoe UI", 16F);
-            lblNombre_del_sorteo.Location = new Point(119, 104);
-            lblNombre_del_sorteo.Name = "lblNombre_del_sorteo";
-            lblNombre_del_sorteo.Size = new Size(201, 30);
-            lblNombre_del_sorteo.TabIndex = 1;
-            lblNombre_del_sorteo.Text = "Nombre del Sorteo";
+            lblNombre.AutoSize = true;
+            lblNombre.Font = new Font("Segoe UI", 16F);
+            lblNombre.Location = new Point(119, 104);
+            lblNombre.Name = "lblNombre";
+            lblNombre.Size = new Size(201, 30);
+            lblNombre.TabIndex = 1;
+            lblNombre.Text = "Nombre del Sorteo";
             // 
             // lblFecha
             // 
@@ -78,42 +79,58 @@
             lblCant_participantes.TabIndex = 4;
             lblCant_participantes.Text = "Cantidad de participantes";
             // 
-            // txtCant_participantes
+            // txtNombre
             // 
-            txtCant_participantes.Font = new Font("Segoe UI", 16F);
-            txtCant_participantes.Location = new Point(326, 204);
-            txtCant_participantes.Name = "txtCant_participantes";
-            txtCant_participantes.Size = new Size(149, 36);
-            txtCant_participantes.TabIndex = 5;
-            txtCant_participantes.TextChanged += textBox3_TextChanged;
+            txtNombre.Font = new Font("Segoe UI", 12F);
+            txtNombre.Location = new Point(326, 108);
+            txtNombre.Name = "txtNombre";
+            txtNombre.Size = new Size(200, 29);
+            txtNombre.TabIndex = 5;
+            txtNombre.TextChanged += txtNombre_TextChanged;
             // 
-            // txtNombre_del_sorteo
+            // dtpFecha
             // 
-            txtNombre_del_sorteo.Font = new Font("Segoe UI", 16F);
-            txtNombre_del_sorteo.Location = new Point(326, 101);
-            txtNombre_del_sorteo.Name = "txtNombre_del_sorteo";
-            txtNombre_del_sorteo.Size = new Size(149, 36);
-            txtNombre_del_sorteo.TabIndex = 5;
+            dtpFecha.CalendarFont = new Font("Segoe UI", 16F);
+            dtpFecha.Location = new Point(326, 163);
+            dtpFecha.Name = "dtpFecha";
+            dtpFecha.Size = new Size(200, 23);
+            dtpFecha.TabIndex = 6;
             // 
-            // dateTimePicker1
+            // cbxCant_Participantes
             // 
-            dateTimePicker1.CalendarFont = new Font("Segoe UI", 16F);
-            dateTimePicker1.Location = new Point(326, 163);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(200, 23);
-            dateTimePicker1.TabIndex = 6;
+            cbxCant_Participantes.Enabled = false;
+            cbxCant_Participantes.Font = new Font("Segoe UI", 12F);
+            cbxCant_Participantes.FormattingEnabled = true;
+            cbxCant_Participantes.Items.AddRange(new object[] { "1", "2", "3", "4", "5", "6" });
+            cbxCant_Participantes.Location = new Point(326, 211);
+            cbxCant_Participantes.Name = "cbxCant_Participantes";
+            cbxCant_Participantes.Size = new Size(200, 29);
+            cbxCant_Participantes.TabIndex = 7;
+            cbxCant_Participantes.TextChanged += cbxCant_Participantes_TextChanged;
+            // 
+            // btnCancelar
+            // 
+            btnCancelar.BackColor = Color.DodgerBlue;
+            btnCancelar.Font = new Font("Segoe UI", 16F);
+            btnCancelar.Location = new Point(409, 345);
+            btnCancelar.Name = "btnCancelar";
+            btnCancelar.Size = new Size(147, 47);
+            btnCancelar.TabIndex = 0;
+            btnCancelar.Text = "Cancelar";
+            btnCancelar.UseVisualStyleBackColor = false;
             // 
             // frmInicio
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(721, 404);
-            Controls.Add(dateTimePicker1);
-            Controls.Add(txtNombre_del_sorteo);
-            Controls.Add(txtCant_participantes);
+            Controls.Add(cbxCant_Participantes);
+            Controls.Add(dtpFecha);
+            Controls.Add(txtNombre);
             Controls.Add(lblCant_participantes);
             Controls.Add(lblFecha);
-            Controls.Add(lblNombre_del_sorteo);
+            Controls.Add(lblNombre);
+            Controls.Add(btnCancelar);
             Controls.Add(btnRegistrar);
             Name = "frmInicio";
             Text = "Sorteo";
@@ -124,11 +141,12 @@
         #endregion
 
         private Button btnRegistrar;
-        private Label lblNombre_del_sorteo;
+        private Label lblNombre;
         private Label lblFecha;
         private Label lblCant_participantes;
-        private TextBox txtCant_participantes;
-        private TextBox txtNombre_del_sorteo;
-        private DateTimePicker dateTimePicker1;
+        private TextBox txtNombre;
+        private DateTimePicker dtpFecha;
+        private ComboBox cbxCant_Participantes;
+        private Button btnCancelar;
     }
 }
